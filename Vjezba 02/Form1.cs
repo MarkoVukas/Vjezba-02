@@ -36,5 +36,40 @@ namespace Vjezba_02
         {
 
         }
+
+        private void btnPotvrdi_Click(object sender, EventArgs e)
+        {
+            string imePrezime, mjestoRodjenja, vozackaDozvola, mobilni, spol, fakultet;
+            DateTime datumRodjenja, danasnjiDatum;
+            imePrezime = txtIme.Text;
+            mjestoRodjenja = cbMjestoRodjenja.SelectedItem.ToString();  
+            if(rbMusko.Checked==true)
+            {
+                spol = "Muško";
+            }
+            else
+            {
+                spol = "Žensko";
+            }
+            if (cbA.Checked == true)
+                vozackaDozvola = "A";
+            else if (cbB.Checked == true)
+                vozackaDozvola = "B";
+            else if(cbC.Checked == true)
+                vozackaDozvola = "C";
+            else if(cbD.Checked == true)
+                vozackaDozvola = "D";
+            else
+                vozackaDozvola = "Nema vozačku dozvolu";
+            fakultet = lbFakultet.SelectedItem.ToString();
+            datumRodjenja = dateTimePicker1.Value;
+            danasnjiDatum = DateTime.Now;
+            MessageBox.Show("Ime i Prezime:" + imePrezime + "\ndatumrođenja:" +
+                datumRodjenja.ToShortDateString() + "\nmjesto rođenja: " + mjestoRodjenja + "\nFakultet:" + fakultet);
+
+
+
+
+        }
     }
 }
